@@ -275,8 +275,8 @@ function drawAll({ days, status, chartStatus, totalAll, regions, foundCount, vol
       return '<span class="leg-item"><span class="leg-dot" style="background:' + s.color + '"></span>' +
              s.label + ' <bdi dir="ltr">(' + n + ')</bdi></span>';
     }).join('');
-    if ($('counterTotalReports')) $('counterTotalReports').textContent = totalAll;
-    if ($('counterFoundReports')) $('counterFoundReports').textContent = foundCount;
+    if ($('counterTotalReports')) { $('counterTotalReports').dataset.target = totalAll; $('counterTotalReports').textContent = totalAll; }
+    if ($('counterFoundReports')) { $('counterFoundReports').dataset.target = foundCount; $('counterFoundReports').textContent = foundCount; }
   }
 
   // Tab 1 — line, last 7 days
@@ -364,8 +364,8 @@ function drawAll({ days, status, chartStatus, totalAll, regions, foundCount, vol
   };
   if ($('panelRegion') && !$('panelRegion').hidden) drawRegionFn();
 
-  if ($('counterActiveVolunteers')) $('counterActiveVolunteers').textContent = volunteers;
-  if ($('counterCompletedMissions')) $('counterCompletedMissions').textContent = completed;
+  if ($('counterActiveVolunteers')) { $('counterActiveVolunteers').dataset.target = volunteers; $('counterActiveVolunteers').textContent = volunteers; }
+  if ($('counterCompletedMissions')) { $('counterCompletedMissions').dataset.target = completed; $('counterCompletedMissions').textContent = completed; }
 
   document.querySelectorAll('.demo-note').forEach((el) => {
     el.textContent = 'تعذر تحميل البيانات حالياً';
