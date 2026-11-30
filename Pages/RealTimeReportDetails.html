@@ -703,7 +703,7 @@
         <div class="statusRow" id="statusRow" style="display:none;">
           <button class="btn" id="updateStatusBtn" type="button" onclick="openStatusModal()">
             <i class="fa-solid fa-pen-to-square" aria-hidden="true"></i>
-            <span class="btn-label">تحديث الحالة</span>
+            <span class="btn-label">إغلاق الحالة</span>
           </button>
           <span class="hintPill" id="statusSavedHint" style="display:none;">
             <i class="fa-solid fa-check" aria-hidden="true"></i>
@@ -1348,6 +1348,11 @@ async function fetchActiveVolunteer(uid) {
   .closure-msg i { margin-left: 6px; }
   .cm-pending  { background: #fff5ee; border: 1.5px solid #f0d4a8; color: #a04a18; }
   .cm-rejected { background: #fef2f2; border: 1.5px solid #ffc0b8; color: #a02a1e; }
+  .cm-reason {
+    margin: 6px 0; padding: 6px 10px; border-radius: 8px;
+    background: rgba(255,255,255,.7); border: 1px dashed #ffc0b8;
+    white-space: pre-line; word-break: break-word;
+  }
 
   /* ── Update Status Modal — matches login modal style ── */
   #usBackdrop {
@@ -1672,7 +1677,7 @@ async function fetchActiveVolunteer(uid) {
     <div class="us-header">
       <div class="us-title-wrap">
         <div class="us-badge"><i class="fa-solid fa-pen-to-square"></i></div>
-        <h3 id="usModalTitle">تحديث حالة البلاغ</h3>
+        <h3 id="usModalTitle">إغلاق الحالة</h3>
       </div>
       <button class="us-close" onclick="closeStatusModal()" type="button" aria-label="إغلاق">
         <i class="fas fa-xmark"></i>
@@ -1682,21 +1687,12 @@ async function fetchActiveVolunteer(uid) {
     <!-- Body -->
     <div class="us-body">
 
-      <!-- Status dropdown -->
-      <div class="us-field">
-        <label>الحالة الجديدة <span class="us-req">*</span></label>
-        <select id="usStatusSelect" onchange="onUsStatusChange()">
-          <option value="">— اختر الحالة —</option>
-          
-          <option value="report_closed">تم إغلاق البلاغ بنجاح</option>
-        </select>
-      </div>
-
-      <!-- Outcome section (closed only) -->
-      <div id="usOutcomeSection" style="display:none;grid-template-columns:1fr;gap:1rem;">
+      <!-- Outcome section (shown directly) -->
+      <div id="usOutcomeSection" style="display:grid;grid-template-columns:1fr;gap:1rem;">
         <div class="us-field">
           <label>نتيجة البحث <span class="us-req">*</span></label>
-          <select id="usOutcomeSelect">
+          <select id="usOutcomeSelect" onchange="onUsOutcomeChange()">
+            <option value="">— اختر نتيجة البحث —</option>
             <option value="found_safe">تم العثور بحالة جيدة</option>
             <option value="found_deceased">تم العثور متوفياً</option>
             <option value="found_injured">تم العثور مصاباً</option>
@@ -1725,7 +1721,7 @@ async function fetchActiveVolunteer(uid) {
       </button>
 <button onclick="openUpdateConfirm()" type="button" id="usConfirmBtn" disabled class="us-btn-primary">
           <i class="fa-solid fa-check"></i>
-        تأكيد التحديث
+       إرسال الطلب
       </button>
     </div>
 
@@ -1745,7 +1741,7 @@ async function fetchActiveVolunteer(uid) {
       </div>
 
       <div style="flex:1;font-size:1.1rem;font-weight:900;color:#3E2F1C;">
-        تحديث حالة البلاغ
+        إغلاق الحالة
       </div>
 
       <button onclick="closeUpdateConfirm()" type="button"
@@ -1808,7 +1804,7 @@ const _OUTCOME_LBL = {
 function openStatusModal() {
   // Only the confirmed leader may open this modal
   if (window._isLeader !== true) {
-    _showToast('فقط قائد الفريق يمكنه تحديث حالة البلاغ.');
+    _showToast('فقط قائد الفريق يمكنه إغلاق البلاغ.');
     return;
   }
 
@@ -1825,9 +1821,8 @@ function openStatusModal() {
   bd.classList.add('us-open');
   document.body.style.overflow = 'hidden';
   /* Reset */
-  document.getElementById('usStatusSelect').value  = '';
-  document.getElementById('usOutcomeSection').style.display = 'none';
-  document.getElementById('usOutcomeSelect').value = 'found_safe';
+  document.getElementById('usOutcomeSelect').value = '';
+  if (window._usOutcomeDD) window._usOutcomeDD.refresh();
   document.getElementById('usOutcomeNotes').value  = '';
   document.getElementById('usCustomNote').value    = '';
   const btn = document.getElementById('usConfirmBtn');
@@ -1839,16 +1834,15 @@ function closeStatusModal() {
   document.body.style.overflow = '';
 }
 
-function onUsStatusChange() {
-  const val = document.getElementById('usStatusSelect').value;
-  const outSec = document.getElementById('usOutcomeSection');
-  const btn    = document.getElementById('usConfirmBtn');
-  outSec.style.display = (val === 'report_closed') ? 'grid' : 'none';
+function onUsOutcomeChange() {
+  const val = document.getElementById('usOutcomeSelect').value;
+  const btn = document.getElementById('usConfirmBtn');
   if (val) { btn.disabled = false; btn.style.opacity = '1'; btn.style.cursor = 'pointer'; }
   else     { btn.disabled = true;  btn.style.opacity = '.42'; btn.style.cursor = 'not-allowed'; }
 }
 
 function openUpdateConfirm() {
+  if (!document.getElementById('usOutcomeSelect').value) return;
 
   const missingName =
     document.getElementById('missingName')?.textContent || 'المفقود';
@@ -1868,15 +1862,16 @@ async function executeStatusUpdate(){
 
  // ── Security guard: only the confirmed leader may submit ──────────
   if (window._isLeader !== true) {
-    _showToast('فقط قائد الفريق يمكنه تحديث حالة البلاغ.');
+    _showToast('فقط قائد الفريق يمكنه إغلاق البلاغ.');
     closeStatusModal();
     return;
   }
 
   if (window._reportAlreadyClosed) return;
 
-  const statusVal  = document.getElementById('usStatusSelect').value;
-  if (!statusVal) return;
+  /* الإغلاق هو الخيار الوحيد، لذلك لا توجد قائمة لاختيار الحالة */
+  const statusVal  = 'report_closed';
+  if (!document.getElementById('usOutcomeSelect').value) return;
 
   const cfg        = _STATUS_CFG[statusVal];
   const customNote = document.getElementById('usCustomNote').value.trim();
@@ -1912,7 +1907,7 @@ async function executeStatusUpdate(){
   /* Disable confirm to prevent double-click */
   const confirmBtn = document.getElementById('usConfirmBtn');
   confirmBtn.disabled = true;
-  confirmBtn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> جارٍ الحفظ…';
+  confirmBtn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> جارٍ الإرسال';
 
   /* ── الإغلاق لا يتم مباشرة: يُرسل كطلب للإدارة (صفحة إغلاق الحالات) ── */
   if (statusVal === 'report_closed') {
@@ -1921,12 +1916,12 @@ async function executeStatusUpdate(){
     } catch(e) {
       console.error('Closure request failed:', e);
       confirmBtn.disabled = false;
-      confirmBtn.innerHTML = '<i class="fa-solid fa-check"></i> تأكيد التحديث';
+      confirmBtn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> إرسال الطلب';
       closeUpdateConfirm();
       _showToast('حدث خطأ أثناء إرسال الطلب. حاول مجدداً.');
       return;
     }
-    confirmBtn.innerHTML = '<i class="fa-solid fa-check"></i> تأكيد التحديث';
+    confirmBtn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> إرسال الطلب';
     closeUpdateConfirm();
     closeStatusModal();
     _applyClosureUI();
@@ -2087,7 +2082,7 @@ function _escHtml(s) {
   return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
 
-/* يحدّث زر "تحديث الحالة" ورسالة الحالة حسب طلب الإغلاق */
+/* يحدّث زر "إغلاق الحالة" ورسالة الحالة حسب طلب الإغلاق */
 function _applyClosureUI() {
   const req = window._closureRequest;
   const btn = document.getElementById('updateStatusBtn');
@@ -2105,11 +2100,13 @@ function _applyClosureUI() {
     box.style.display = '';
   } else if (req && req.state === 'rejected') {
     btn.disabled = false; btn.style.opacity = ''; btn.style.pointerEvents = '';
-    if (lbl) lbl.textContent = 'تحديث الحالة';
+    if (lbl) lbl.textContent = 'إغلاق الحالة';
     box.className = 'closure-msg cm-rejected';
-    box.innerHTML = '<i class="fa-solid fa-circle-xmark"></i> رفضت الإدارة طلب الإغلاق السابق.'
-      + (req.rejectReason ? ' <b>السبب:</b> ' + _escHtml(req.rejectReason) : '')
-      + ' يمكنك إرسال طلب جديد.';
+    box.innerHTML = '<div><i class="fa-solid fa-circle-xmark"></i> رفضت الإدارة طلب الإغلاق السابق.</div>'
+      + (req.rejectReason
+          ? '<div class="cm-reason"><b>سبب الرفض من الإدارة:</b> «' + _escHtml(req.rejectReason) + '»</div>'
+          : '')
+      + '<div>يمكنك إرسال طلب جديد.</div>';
     box.style.display = '';
   } else {
     box.style.display = 'none';
@@ -2269,8 +2266,7 @@ document.addEventListener('keydown', function(e) {
   </script>
 
   <script>
-    (function(){ var el = document.getElementById('usStatusSelect'); if(el) initCustomDropdown(el, {fullWidth: true}); })();
-    (function(){ var el = document.getElementById('usOutcomeSelect'); if(el) initCustomDropdown(el, {fullWidth: true}); })();
+    (function(){ var el = document.getElementById('usOutcomeSelect'); if(el) window._usOutcomeDD = initCustomDropdown(el, {fullWidth: true}); })();
   </script>
 </body>
 </html>
