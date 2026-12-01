@@ -1,57 +1,5 @@
-
-
 # Rasid – Eye of the Desert
-### AI-Powered Drone-Based Search & Rescue System
-
----
-
-## Project Structure
-
-```
-2026-GP1-Group13/
-|
-|-- assets/                        # Static assets and images
-|   |-- New-logo.JPG.jpeg
-|   |-- logo.PNG
-|   `-- logoo.PNG
-|
-|-- css/                           # Stylesheets
-|   |-- Control-panel.css
-|   |-- History.css
-|   |-- Rasid.css
-|   `-- index.css
-|
-|-- js/                            # JavaScript files
-|   |-- AdminControlPanel.js
-|   |-- ReportDetails.js
-|   |-- firebase.js
-|   |-- index.js
-|   `-- sidebar-menu.js
-|
-|-- pages/                         # HTML pages
-|   |-- AdminControlPanel.html
-|   |-- Control-panel.html
-|   |-- Control.html
-|   |-- DroneNotification.html
-|   |-- History.html
-|   |-- MyReports.html
-|   |-- RealTimeReportDetails.html
-|   |-- Reports.html
-|   |-- VolunteerRegister.html
-|   |-- base.html
-|   |-- profile1.html
-|   |-- reset-password.html
-|   `-- track-report.html
-|
-|-- index.html                     # Main landing page
-|
-|-- Release-1                     # Sprint / Release 1 deliverables
-|    
-|
-|-- AUTHORS                        # Project contributors
-|-- README.md                      # Project documentation
-`-- .gitignore                     # Ignored system/generated files
-```
+### AI-Powered Drone-Based Search and Rescue System
 
 ---
 
@@ -61,139 +9,126 @@
 
 - Visual Studio Code installed on your machine
 - Live Server extension installed in VS Code
-
----
+- Internet connection for Firebase and external services
 
 ### Step 1 – Install VS Code
 
 Download and install VS Code from the official website:
-https://code.visualstudio.com/
 
----
+https://code.visualstudio.com/
 
 ### Step 2 – Install the Live Server Extension
 
-1. Open VS Code
-2. Click the Extensions icon in the sidebar or press `Ctrl + Shift + X`
-3. Search for: `Live Server`
-4. Click **Install** on the extension by **Ritwick Dey**
-
----
+1. Open VS Code.
+2. Click the Extensions icon in the sidebar or press `Ctrl + Shift + X`.
+3. Search for `Live Server`.
+4. Click **Install** on the extension by **Ritwick Dey**.
 
 ### Step 3 – Run the Project
 
-Open the project folder in VS Code:
+1. Open the project folder in VS Code.
+2. Select `File → Open Folder` and choose the Rasid project folder.
+3. Open `index.html`.
+4. Right-click the file and select **Open with Live Server**.
 
-```
-File → Open Folder → Select the rasid folder
-```
-
-Open `index.html`
-
-Right-click the file and select:
-
-```
-Open with Live Server
-```
-
-Or click the **Go Live** button in the bottom status bar.
+Alternatively, click the **Go Live** button in the bottom status bar.
 
 Your browser will open automatically at:
 
-```
-http://127.0.0.1:5500/index.html
-```
+`http://127.0.0.1:5500/index.html`
 
----
+### Notes
 
-## Notes
-
-- Any saved change in your code will automatically reload the browser (Live Reload)
-- Make sure port 5500 is not blocked on your machine
-- No internet connection is required to run the project locally
+- Saved code changes automatically reload the browser.
+- Make sure port 5500 is not blocked.
+- An internet connection is required for Firebase and integrated external services.
 
 ---
 
 ## Abstract
 
-**Rasid (Eye of the Desert)** is a smart and integrated web-based system designed to enhance search and rescue operations in desert areas. It combines drone surveillance, AI-based human detection, geolocation tracking, and a comprehensive web platform for managing reports, volunteers, and operations.
+**Rasid (Eye of the Desert)** is an integrated web-based system designed to support search and rescue operations in desert areas. It combines AI-based human detection, simulated drone surveillance using recorded aerial videos with GPS data, and a web platform for managing reports, volunteers, and rescue operations.
 
-The main goal is to reduce search time, improve detection accuracy, and support rescue teams efficiently.
+The main goal is to support search efforts, reduce the time required to locate missing individuals, and improve coordination among rescue teams.
 
 ---
 
 ## Problem Background
 
-Search and rescue in desert regions face several challenges:
+Search and rescue operations in desert regions face several challenges:
 
 - Vast geographic areas
 - Harsh environmental conditions
 - Limited visual landmarks
-- Slow manual detection processes
+- Time-consuming manual search processes
 
-Traditional methods rely on human observation, which increases time, cost, and risk. Rasid provides an automated AI-powered solution.
+Traditional methods rely heavily on human observation, which can increase search time, cost, and risk. Rasid provides an AI-powered approach to support these operations.
 
 ---
 
 ## Proposed Solution
 
-Rasid offers:
+Rasid provides:
 
-- Live aerial video data collection via drones
+- Simulated aerial surveillance using recorded drone videos
 - AI-powered human detection
-- Real-time geolocation tracking
-- Integrated web platform for managing reports, volunteers, operation history, and team membership
+- GPS-based location tracking using recorded flight data
+- An integrated web platform for managing reports, volunteers, operation history, and team membership
 
-The system analyzes drone video frame by frame, detects human presence in real time, and records coordinates for efficient tracking.
+The system analyzes video frames sequentially, detects potential human presence, and associates detections with GPS coordinates from the corresponding flight data to support search operations.
 
 ---
 
 ## Key Features
 
-- Real-time human detection
-- Frame-by-frame AI analysis
-- Automated geolocation recording
+- AI-based human detection
+- Frame-by-frame video analysis
+- GPS coordinate association with detected objects
 - Web platform for report and volunteer management
 - Operation history tracking
-- Team membership management
+- Team membership and mission management
 
 ---
 
 ## Technologies Used
 
-- Artificial Intelligence (Computer Vision)
-- Real-time Video Processing
-- GPS Integration
+- Artificial Intelligence and Computer Vision
+- Video Processing
+- GPS Data and Location Tracking
 - HTML5
 - CSS3
 - JavaScript
-- Database Management for the web platform
+- Firebase
+- Leaflet Maps
+- External Services Integration
 
 ---
 
 ## System Workflow
 
-1. Drones begin area surveillance
-2. Live video feed is transmitted to the processing unit
-3. AI analyzes each frame for human detection
-4. Detected coordinates are recorded
-5. Reports are managed through the web platform
-6. All operations are logged in the system history
+1. A recorded aerial video and its associated GPS data are loaded into the system.
+2. The video frames are processed sequentially to simulate drone surveillance.
+3. The AI model analyzes the frames to detect potential human presence.
+4. Detected locations are associated with the corresponding GPS data.
+5. Detection results are presented through the web platform to support search operations.
+6. Reports, volunteers, teams, and missions are managed through the platform.
+7. Operation activities and updates are stored in the system history.
 
 ---
 
 ## Future Enhancements
 
-- Smart alert system improvements
-- Cloud-based data storage
-- Mobile application for field teams
-- Integration with national emergency systems
+- Integration with physical drones to support actual field surveillance.
+- Implementation of live video streaming and real-time detection.
+- Improving AI detection performance under different environmental conditions.
+- Developing a mobile application for field teams.
+- Integration with official emergency response systems.
 
 ---
 
 ## Project Contribution
 
-Rasid advances smart public safety solutions by demonstrating how AI and integrated systems can support emergency operations in remote and high-risk desert environments.
+Rasid demonstrates how artificial intelligence, video analysis, GPS data, and an integrated web platform can support search and rescue operations in remote desert environments. It provides a structured approach to managing reports, coordinating volunteers, and supporting search activities.
 
 ---
 
@@ -205,5 +140,6 @@ Rasid advances smart public safety solutions by demonstrating how AI and integra
 - Ghadah Alshaibani
 - Shroog Alotaibi
 
-### Supervised by:
+### Supervised by
+
 Dr. Khulood Alyahya
