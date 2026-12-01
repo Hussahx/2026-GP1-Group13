@@ -4,25 +4,18 @@
     "ignore": [
       "firebase.json",
       "ground_station/**",
+      "functions/**",
       "**/.*",
-      "**/node_modules/**"
+      "**/node_modules/**",
+      "**/*.zip",
+      "**/*.pdf",
+      "**/*.py",
+      "**/*.md",
+      "**/serviceAccountKey*.json"
+    ],
+    "redirects": [
+      { "source": "/", "destination": "/Pages/index.html", "type": 302 },
+      { "source": "/index.html", "destination": "/Pages/index.html", "type": 302 }
     ]
-  },
-  "functions": [
-    {
-      "source": "functions",
-      "codebase": "default",
-      "disallowLegacyRuntimeConfig": true,
-      "ignore": [
-        "node_modules",
-        ".git",
-        "firebase-debug.log",
-        "firebase-debug.*.log",
-        "*.local"
-      ],
-      "predeploy": [
-        "npm --prefix \"$RESOURCE_DIR\" run lint"
-      ]
-    }
-  ]
+  }
 }
