@@ -15,8 +15,7 @@
 
 (function () {
   // Where the ground station runs. Change this ONE line when the server moves.
-  const STREAM_URL = window.RASID_STREAM_URL || 'ws://localhost:8000/ws/stream';
-
+const STREAM_URL = window.RASID_STREAM_URL || 'wss://true-wrestling-projected-span.trycloudflare.com/ws/stream';
   const LABELS = { person: 'شخص', car: 'سيارة', moto: 'دراجة نارية' };
   const COLORS = { person: '#ef4444', car: '#3b82f6', moto: '#f59e0b' };
 
