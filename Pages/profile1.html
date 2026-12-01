@@ -2192,7 +2192,7 @@ import { initializeApp }
   from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getFirestore, doc, getDoc, collection, query, where, orderBy, onSnapshot, updateDoc, getDocs }
   from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-import { getAuth, onAuthStateChanged }
+import { getAuth, onAuthStateChanged, signOut }
   from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
 const firebaseConfig = {
@@ -2375,8 +2375,10 @@ window.executeDeleteAccount = async function() {
     window.closeDeleteModal();
     window.showToast('تم تعطيل حسابك بنجاح', 'success');
 
-    // تسجيل الخروج وتحويله بعد ثانيتين
-    setTimeout(function() {
+        // تسجيل الخروج فعلياً من Firebase ثم التحويل بعد ثانيتين
+    setTimeout(async function() {
+      try { await signOut(auth); } catch (e) { console.error('signOut error:', e); }
+      localStorage.removeItem('role');
       window.location.href = 'index.html';
     }, 2000);
 

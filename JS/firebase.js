@@ -111,7 +111,14 @@ export async function loginAndRedirect(email, password) {
         if (vDoc.exists()) volData = vDoc.data();
       }
 
-      if (volData) {
+            if (volData) {
+        // الحساب المعطّل من صفحة الملف الشخصي لا يقدر يسجل دخول
+        const volStatus = (volData.Status || volData.status || "").toLowerCase();
+        if (volStatus === "inactive") {
+          await signOut(auth);
+          return { success: false, error: "تم تعطيل هذا الحساب. تواصل مع إدارة راصد." };
+        }
+
         const approvalStatus = (volData.ApprovalStatus || volData.approvalStatus || "").toLowerCase();
         const accountStatus  = (volData.AccountStutes  || volData.AccountStatus  || volData.accountStatus || "").toLowerCase();
         const isApproved =
